@@ -1,6 +1,6 @@
 /* =====================================================
    HOMEPAGE – EDIT THIS BLOCK
-   Sample products. Stage 4 will load real ones from the database.
+   Sample products, shown only until you add real ones in the admin panel.
 ===================================================== */
 var SAMPLE_PRODUCTS = [
   { name: "Birthday website", text: "Photos, wishes and a reveal made for one person.", price: "Price to be set", art: "moon" },
@@ -25,15 +25,32 @@ var SAMPLE_PRODUCTS = [
   document.querySelectorAll("[data-art]").forEach(function (box) { box.innerHTML = art(box.getAttribute("data-art")); });
 
   var list = document.getElementById("product-list");
-  SAMPLE_PRODUCTS.forEach(function (p) {
-    var card = el("article", { class: "card product" });
-    var media = el("div", { class: "well product-media" });
-    media.innerHTML = art(p.art);
-    var button = el("a", { class: "btn", href: "#contact" }, "Ask about this");
-    card.append(media, el("span", { class: "badge" }, "Sample"), el("h3", {}, p.name),
-      el("p", { class: "muted" }, p.text), el("p", { class: "price" }, p.price), button);
-    list.appendChild(card);
-  });
+  function showProducts(products, sample) {
+    list.textContent = "";
+    products.forEach(function (p) {
+      var card = el("article", { class: "card product" });
+      var media = el("div", { class: "well product-media" });
+      media.innerHTML = art(p.art);
+      card.append(media, el("span", { class: "badge" }, sample ? "Sample" : p.category || "Featured"), el("h3", {}, p.name),
+        el("p", { class: "muted" }, p.text || p.description), el("p", { class: "price" }, p.price || "Ask for price"));
+      var row = el("div", { class: "row" });
+      if (p.preview_url) row.appendChild(el("a", { class: "btn", href: p.preview_url, target: "_blank", rel: "noopener" }, "Open demo"));
+      row.appendChild(el("a", { class: "btn", href: "#contact" }, "Ask about this"));
+      card.appendChild(row);
+      list.appendChild(card);
+    });
+  }
+  showProducts(SAMPLE_PRODUCTS, true);
+
+  /* Real products from your admin panel replace the samples. */
+  if (location.protocol.indexOf("http") === 0) {
+    fetch("/api/products").then(function (r) { return r.json(); }).then(function (data) {
+      if (!data.products || !data.products.length) return;
+      showProducts(data.products.map(function (p) { p.art = "tiles"; return p; }), false);
+      var note = document.querySelector("#featured > p.muted");
+      if (note) note.remove();
+    }).catch(function () { /* keep the samples */ });
+  }
 
   var box = document.getElementById("contact-buttons");
   [
