@@ -13,6 +13,12 @@
   <header class="site-header"><div class="container header-bar"><a class="brand" href="/"><img src="/images/logo.png" alt="StyleByCidd logo" width="54" height="48"><span>StyleByCidd</span></a><button class="btn" type="button" id="logout">Sign out</button></div></header>
   <main class="container section">
     <h1>Dashboard</h1>
+    <div class="tabs" data-tabs role="group" aria-label="Sections">
+      <button type="button" aria-pressed="true" data-view="products-view">Products</button>
+      <button type="button" aria-pressed="false" data-view="content-view">Edit website</button>
+    </div>
+    <p></p>
+    <section id="products-view">
     <div class="stats">
       <div class="card stat"><span class="muted">Products</span><strong id="count-all">–</strong></div>
       <div class="card stat"><span class="muted">On homepage</span><strong id="count-home">–</strong></div>
@@ -26,6 +32,8 @@
       <div class="field"><label for="price">Price</label><input class="input" id="price" maxlength="40" placeholder="₹999"></div>
       <div class="field"><label for="description">Description</label><textarea class="input" id="description" maxlength="600"></textarea></div>
       <div class="field"><label for="preview_url">Preview link (optional)</label><input class="input" id="preview_url" type="url" maxlength="300" placeholder="https://"></div>
+      <div class="field"><label for="photo">Photo (optional)</label><input class="input" id="photo" type="file" accept="image/*"></div>
+      <label class="check"><input type="checkbox" id="remove-photo"> Remove current photo</label>
       <label class="check"><input type="checkbox" id="available" checked> Available</label>
       <label class="check"><input type="checkbox" id="featured" checked> Show on homepage</label>
       <div class="row"><button class="btn btn-primary" type="submit" id="save">Save product</button><button class="btn" type="button" id="cancel" hidden>Cancel edit</button></div>
@@ -33,6 +41,15 @@
 
     <h2 class="list-title">Your products</h2>
     <div class="grid" id="products"></div>
+    </section>
+
+    <section id="content-view" hidden>
+      <form id="content-form">
+        <div id="content-fields"></div>
+        <button class="btn btn-primary save-all" type="submit" id="save-content">Save website</button>
+        <a class="btn" href="/" target="_blank" rel="noopener">View website</a>
+      </form>
+    </section>
   </main>
   <script src="/js/config.js"></script>
   <script src="/js/ui.js"></script>
