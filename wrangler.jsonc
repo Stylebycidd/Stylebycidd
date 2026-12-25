@@ -1,9 +1,0 @@
-{
-  // Cloudflare configuration. Stage 4 adds the Worker code, D1 and R2 here.
-  "name": "stylebycidd",
-  "compatibility_date": "2026-12-01",
-  "assets": {
-    "directory": "./public",
-    "not_found_handling": "404-page"
-  }
-}
