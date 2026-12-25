@@ -1,0 +1,41 @@
+/* Homepage only. Colours and shadows come from styles.css. */
+section[id] { scroll-margin-top: 80px; }
+.plain { list-style: none; margin: 0; padding: 0; }
+.eyebrow { font-weight: 600; color: var(--muted-text); }
+.lead { font-size: 1.1rem; max-width: 34rem; }
+
+.hero { display: grid; gap: var(--s6); align-items: center; padding-block: var(--s6); }
+.bento { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s4); }
+.bento .card { padding: var(--s3); }
+.bento-wide { grid-column: 1 / -1; }
+.bento .well { min-height: 64px; display: grid; place-items: center; font-weight: 600; }
+.bento .tile-mint { background: var(--mint); }
+.bento .art { padding: 0; overflow: hidden; }
+.art svg { display: block; width: 100%; height: 100%; }
+.dots { display: flex; gap: 6px; margin: 0 0 var(--s3) var(--s2); }
+.dots i { width: 10px; height: 10px; border-radius: 50%; background: var(--border); box-shadow: var(--inset); }
+.dots i:first-child { background: var(--mint); }
+.bento .toggle-tile { display: flex; justify-content: space-between; align-items: center; padding: var(--s4) var(--s5); font-weight: 600; }
+.switch { width: 58px; height: 30px; border-radius: var(--r-pill); background: var(--mint); box-shadow: var(--inset); position: relative; }
+.switch::after { content: ""; position: absolute; top: 4px; right: 4px; width: 22px; height: 22px; border-radius: 50%; background: var(--surface); box-shadow: var(--raised-sm); }
+
+.product { display: flex; flex-direction: column; align-items: flex-start; }
+.product .product-media { width: 100%; padding: 0; overflow: hidden; }
+.product .price { margin-top: auto; }
+
+.process { margin-top: var(--s5); padding: var(--s5); }
+.process ol { display: grid; gap: var(--s3); margin: 0; padding: 0; list-style: none; counter-reset: step; }
+.process li { counter-increment: step; display: flex; align-items: center; gap: var(--s3); font-weight: 500; }
+.process li::before { content: counter(step); width: 36px; height: 36px; flex: none; display: grid; place-items: center;
+  border-radius: 50%; background: var(--mint); box-shadow: var(--raised-sm); font-weight: 700; }
+
+.review { margin: 0; }
+.review p { margin-top: var(--s3); }
+.cta { background: var(--mint); border-color: #c4f4df; text-align: center; padding-block: var(--s6); }
+.cta .row { justify-content: center; }
+
+@media (min-width: 860px) {
+  .hero { grid-template-columns: 1.1fr .9fr; padding-block: var(--s7); }
+  .process ol { grid-template-columns: repeat(4, 1fr); }
+  #services .grid, #why .grid { grid-template-columns: repeat(4, 1fr); }
+}
