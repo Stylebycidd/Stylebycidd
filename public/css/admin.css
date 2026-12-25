@@ -1,0 +1,11 @@
+/* Admin pages only. */
+.auth { max-width: 420px; display: grid; gap: var(--s5); padding-block: var(--s6); justify-items: center; }
+.auth form { width: 100%; }
+.auth h1 { font-size: 1.6rem; }
+.auth .btn-primary { width: 100%; }
+.stats { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s4); margin-bottom: var(--s3); }
+#product-form { max-width: 640px; margin-top: var(--s5); }
+.check { display: flex; align-items: center; gap: var(--s3); margin-bottom: var(--s3); font-weight: 500; }
+.check input { width: 22px; height: 22px; accent-color: var(--mint-deep); }
+.list-title { margin-top: var(--s6); }
+[hidden] { display: none !important; }
