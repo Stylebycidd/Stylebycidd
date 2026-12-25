@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dashboard | StyleByCidd</title>
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="icon" href="/favicon.ico">
+  <link rel="stylesheet" href="/css/styles.css">
+  <link rel="stylesheet" href="/css/admin.css">
+</head>
+<body>
+  <header class="site-header"><div class="container header-bar"><a class="brand" href="/"><img src="/images/logo.png" alt="StyleByCidd logo" width="54" height="48"><span>StyleByCidd</span></a><button class="btn" type="button" id="logout">Sign out</button></div></header>
+  <main class="container section">
+    <h1>Dashboard</h1>
+    <div class="stats">
+      <div class="card stat"><span class="muted">Products</span><strong id="count-all">–</strong></div>
+      <div class="card stat"><span class="muted">On homepage</span><strong id="count-home">–</strong></div>
+    </div>
+    <p class="muted small">Inquiries and orders will appear here once the inquiry form is built.</p>
+
+    <form class="card" id="product-form">
+      <h2 id="form-title">Add product</h2>
+      <div class="field"><label for="name">Name</label><input class="input" id="name" maxlength="80" required></div>
+      <div class="field"><label for="category">Category</label><input class="input" id="category" maxlength="40" placeholder="Birthday, Business..."></div>
+      <div class="field"><label for="price">Price</label><input class="input" id="price" maxlength="40" placeholder="₹999"></div>
+      <div class="field"><label for="description">Description</label><textarea class="input" id="description" maxlength="600"></textarea></div>
+      <div class="field"><label for="preview_url">Preview link (optional)</label><input class="input" id="preview_url" type="url" maxlength="300" placeholder="https://"></div>
+      <label class="check"><input type="checkbox" id="available" checked> Available</label>
+      <label class="check"><input type="checkbox" id="featured" checked> Show on homepage</label>
+      <div class="row"><button class="btn btn-primary" type="submit" id="save">Save product</button><button class="btn" type="button" id="cancel" hidden>Cancel edit</button></div>
+    </form>
+
+    <h2 class="list-title">Your products</h2>
+    <div class="grid" id="products"></div>
+  </main>
+  <script src="/js/config.js"></script>
+  <script src="/js/ui.js"></script>
+  <script src="/js/admin.js"></script>
+</body>
+</html>

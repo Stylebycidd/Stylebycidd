@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Admin sign in | StyleByCidd</title>
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="icon" href="/favicon.ico">
+  <link rel="stylesheet" href="/css/styles.css">
+  <link rel="stylesheet" href="/css/admin.css">
+</head>
+<body>
+  <main class="container auth">
+    <a class="brand" href="/"><img src="/images/logo.png" alt="StyleByCidd logo" width="54" height="48"><span>StyleByCidd</span></a>
+    <form class="card" id="auth-form">
+      <h1 id="auth-title">Admin sign in</h1>
+      <div class="field"><label for="username">Username</label><input class="input" id="username" autocomplete="username" autocapitalize="none" required></div>
+      <div class="field"><label for="password">Password</label><input class="input" id="password" type="password" autocomplete="current-password" required></div>
+      <div class="field setup-only" hidden><label for="token">Setup code (your SETUP_TOKEN)</label><input class="input" id="token" type="password" autocomplete="off"></div>
+      <p class="error-text" id="message" role="alert"></p>
+      <button class="btn btn-primary" id="submit" type="submit">Sign in</button>
+    </form>
+    <button class="btn" type="button" id="mode">First-time setup</button>
+  </main>
+  <script src="/js/config.js"></script>
+  <script src="/js/ui.js"></script>
+  <script src="/js/admin-login.js"></script>
+</body>
+</html>
