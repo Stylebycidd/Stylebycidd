@@ -1,9 +1,19 @@
 {
-  // Cloudflare configuration. Stage 4 adds the Worker code, D1 and R2 here.
   "name": "stylebycidd",
   "compatibility_date": "2026-12-01",
+  "workers_dev": true,
+  "main": "src/worker.js",
   "assets": {
     "directory": "./public",
-    "not_found_handling": "404-page"
-  }
+    "binding": "ASSETS",
+    "not_found_handling": "404-page",
+    "run_worker_first": ["/api/*", "/admin", "/admin.html"]
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "stylebycidd-db",
+      "database_id": "1b73e29e-894a-47d7-914e-128b900b473f"
+    }
+  ]
 }
