@@ -30,7 +30,8 @@ var SAMPLE_PRODUCTS = [
     products.forEach(function (p) {
       var card = el("article", { class: "card product" });
       var media = el("div", { class: "well product-media" });
-      media.innerHTML = art(p.art);
+      if (p.image_v) media.appendChild(el("img", { src: "/api/image/" + p.id + "?v=" + p.image_v, alt: p.name, loading: "lazy" }));
+      else media.innerHTML = art(p.art);
       card.append(media, el("span", { class: "badge" }, sample ? "Sample" : p.category || "Featured"), el("h3", {}, p.name),
         el("p", { class: "muted" }, p.text || p.description), el("p", { class: "price" }, p.price || "Ask for price"));
       var row = el("div", { class: "row" });
@@ -61,6 +62,63 @@ var SAMPLE_PRODUCTS = [
     if (c[1]) box.appendChild(el("a", { class: "btn", href: c[1], rel: "noopener" }, c[0]));
   });
   if (!box.children.length) box.appendChild(el("p", { class: "small" }, "Contact details are coming soon."));
+
+  /* Text, colour and contacts saved in the admin panel. */
+  function put(selector, value) {
+    var node = document.querySelector(selector);
+    if (node && value) node.textContent = value;
+  }
+  function apply(c) {
+    put(".eyebrow", c.hero_eyebrow); put(".hero h1", c.hero_title); put(".lead", c.hero_text);
+    put("#featured h2", c.featured_title); put("#services h2", c.services_title); put("#why h2", c.why_title);
+    put(".cta h2", c.cta_title); put(".cta p", c.cta_text);
+    [["#services li", c.services], ["#why li.card-flat", c.why]].forEach(function (pair) {
+      document.querySelectorAll(pair[0]).forEach(function (card, i) {
+        var item = (pair[1] || [])[i];
+        if (!item) return;
+        if (item.title) card.querySelector("h3").textContent = item.title;
+        if (item.text) card.querySelector("p").textContent = item.text;
+      });
+    });
+    document.querySelectorAll(".process li").forEach(function (li, i) { if (c.steps && c.steps[i]) li.textContent = c.steps[i]; });
+
+    if (c.reviews && c.reviews.length) {
+      var grid = document.querySelector("#reviews .grid");
+      grid.textContent = "";
+      c.reviews.forEach(function (r) {
+        var figure = el("figure", { class: "card review" });
+        figure.append(el("p", {}, r.quote), el("figcaption", { class: "muted" }, r.name));
+        grid.appendChild(figure);
+      });
+      var note = document.querySelector("#reviews > p");
+      if (note) note.remove();
+    }
+
+    if (c.accent && c.accent.toLowerCase() !== "#9bebcb") {
+      document.documentElement.style.setProperty("--mint", c.accent);
+      document.querySelectorAll(".cta").forEach(function (n) { n.style.borderColor = c.accent; });
+    }
+
+    var contacts = [
+      ["Instagram", "Message on Instagram", c.instagram],
+      ["WhatsApp", "Chat on WhatsApp", c.whatsapp && "https://wa.me/" + c.whatsapp],
+      ["Email", "Send an email", c.email && "mailto:" + c.email]
+    ].filter(function (x) { return x[2]; });
+    if (!contacts.length) return;
+    var footer = document.querySelector('#site-footer ul[aria-label="Contact"]');
+    box.textContent = ""; footer.textContent = "";
+    contacts.forEach(function (x) {
+      box.appendChild(el("a", { class: "btn", href: x[2], rel: "noopener" }, x[1]));
+      var li = el("li");
+      li.appendChild(el("a", { href: x[2], rel: "noopener" }, x[0]));
+      footer.appendChild(li);
+    });
+  }
+  if (location.protocol.indexOf("http") === 0) {
+    fetch("/api/site").then(function (r) { return r.json(); })
+      .then(function (data) { if (data.content) apply(data.content); })
+      .catch(function () { /* keep the built-in text */ });
+  }
 
   /* Close the phone menu after tapping a link to a section. */
   var nav = document.getElementById("site-nav");
