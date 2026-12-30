@@ -11,7 +11,7 @@ run_worker_first = true
 [[d1_databases]]
 binding = "DB"
 database_name = "stylebycidd"
-database_id = "PASTE-YOUR-DATABASE-ID-HERE"
+database_id = "da02caf0-125c-45c4-b49e-adcfa19fde07"
 
 # Optional. Only after you enable R2 and create the bucket, remove the # from these three lines.
 # [[r2_buckets]]
