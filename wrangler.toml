@@ -1,0 +1,19 @@
+name = "stylebycidd"
+main = "worker.js"
+compatibility_date = "2026-09-01"
+keep_vars = true
+
+[assets]
+directory = "./public"
+binding = "ASSETS"
+run_worker_first = true
+
+[[d1_databases]]
+binding = "DB"
+database_name = "stylebycidd"
+database_id = "PASTE-YOUR-DATABASE-ID-HERE"
+
+# Optional. Only after you enable R2 and create the bucket, remove the # from these three lines.
+# [[r2_buckets]]
+# binding = "IMAGES"
+# bucket_name = "stylebycidd-images"
